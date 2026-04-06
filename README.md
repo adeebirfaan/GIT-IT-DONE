@@ -25,17 +25,6 @@ Git It Done is a 100% safe, interactive learning platform that helps beginners u
    ```
 4. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Deployment to Vercel
-
-This project is built using Next.js, and is perfectly optimized for immediate deployment to Vercel.
-
-1. Push your repository to GitHub.
-2. Create an account on [Vercel](https://vercel.com/) if you haven't already.
-3. Click "Add New..." -> "Project" from your Vercel dashboard.
-4. Import your GitHub repository.
-5. Leave all build settings as their defaults (Vercel auto-detects Next.js).
-6. Click **Deploy**.
-
 ## Built With
 - Next.js (App Router)
 - React
