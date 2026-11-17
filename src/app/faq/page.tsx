@@ -4,7 +4,7 @@ import { useState } from "react";
 import { faqs } from "@/data/faqs";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 
 export default function FaqPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -12,55 +12,45 @@ export default function FaqPage() {
   return (
     <>
       <Navbar />
-      <main className="flex-1 flex flex-col pt-10 pb-20">
-        <div className="container mx-auto px-4 max-w-3xl">
-          
-          <div className="text-center mb-16">
-             <div className="inline-block px-3 py-1 bg-[var(--color-primary)]/10 text-[var(--color-primary)] font-mono text-sm tracking-widest uppercase mb-4 rounded border border-[var(--color-primary)]/20">
-               Confusion Cleared
-             </div>
-             <h1 className="text-4xl md:text-5xl font-extrabold font-mono mb-4 text-white">
-               Frequently Asked Questions
-             </h1>
-             <p className="text-gray-400">
-               Git can be intimadating. We're here to break it down.
-             </p>
+      <main id="main" className="flex-1">
+        <div className="page grid gap-12 lg:grid-cols-12 pt-16 md:pt-24 pb-[var(--section-gap)]">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <h1 className="text-display-s max-w-[14ch]">Frequently Asked Questions</h1>
+              <p className="lead text-ink-2 mt-6">Git can be intimidating. We&apos;re here to break it down.</p>
+            </div>
           </div>
 
-          <div className="space-y-4">
+          <div className="lg:col-span-7 border-t border-rule">
             {faqs.map((faq, index) => {
               const isOpen = openIndex === index;
               return (
-                <div 
-                  key={index} 
-                  className={`border rounded-lg transition-colors overflow-hidden ${
-                    isOpen ? "border-[var(--color-primary)]/50 bg-[var(--color-terminal-bg)]" : "border-[#333] bg-[var(--color-terminal-bg)] hover:border-gray-500"
-                  }`}
-                >
-                  <button
-                    className="w-full flex items-center justify-between p-6 text-left"
-                    onClick={() => setOpenIndex(isOpen ? null : index)}
-                  >
-                    <span className={`font-mono font-bold ${isOpen ? "text-[var(--color-primary)]" : "text-white"}`}>
+                <div key={index} className="border-b border-rule">
+                  <div className="flex items-center justify-between gap-6 py-5 cursor-pointer group" onClick={() => setOpenIndex(isOpen ? null : index)}>
+                    <h2 id={`faq-q-${index}`} className="text-[1.25rem] tracking-[-0.02em] max-w-none text-ink group-hover:text-accent transition-colors">
                       {faq.question}
-                    </span>
-                    {isOpen ? (
-                      <ChevronUp className="w-5 h-5 text-[var(--color-primary)] shrink-0" />
-                    ) : (
-                      <ChevronDown className="w-5 h-5 text-gray-500 shrink-0" />
-                    )}
-                  </button>
-                  
-                  {isOpen && (
-                    <div className="px-6 pb-6 text-gray-400 font-sans leading-relaxed animate-in fade-in slide-in-from-top-2">
-                       {faq.answer}
-                    </div>
-                  )}
+                    </h2>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-a-${index}`}
+                      aria-labelledby={`faq-q-${index}`}
+                      className="icon-btn icon-btn--lg shrink-0"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setOpenIndex(isOpen ? null : index);
+                      }}
+                    >
+                      {isOpen ? <Minus className="w-5 h-5" aria-hidden="true" /> : <Plus className="w-5 h-5" aria-hidden="true" />}
+                    </button>
+                  </div>
+                  <div id={`faq-a-${index}`} role="region" aria-labelledby={`faq-q-${index}`} hidden={!isOpen} className="pb-7 pr-12">
+                    <p className="text-ink-2 leading-[1.65]">{faq.answer}</p>
+                  </div>
                 </div>
               );
             })}
           </div>
-
         </div>
       </main>
       <Footer />

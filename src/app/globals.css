@@ -1,44 +1,248 @@
+/* Hallmark · shape: Workbench (/), Index (/commands), Rows (/faq), app screen (/practice) · genre: modern-minimal · theme: brand · redesign: full
+ * paper: oklch(15% 0.008 155) · accent: oklch(87.6% 0.28 142.5) · display: Geist Mono · body: Geist · hero: Banner (/, the live workbench starts above the fold), Banner (/commands, /faq) · nav: floating pill · footer: mast · signature: a ghost cursor typing real commands while each change travels across the zone map; one ambient loop, paused on hover, focus, off-screen and by its own control
+ * axes: dark/mono/chromatic-green · posture: restrained · contrast: pass · fold: pass · draw: e75f79 (Stat-Led swapped for Workbench, no user figure; Banner swapped for Stage, the live simulator is the strongest material) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, the zone map is new geometry; checked its labels at three widths */
+/* Hallmark · waive 78 · Banner posture on /commands and /faq, both reference indexes · their h2s label rows of sixteen commands and seven questions that learners scan, so they sit at row size */
+/* Hallmark · waive 71 · command rows on /commands set the name and its explanation on one baseline · the space under each command name belongs to its row of the index, the name heads nothing below it */
+/* Hallmark · waive 44c · Banner posture on /commands and /faq · the command index and the questions start on the first screen, which is the point of a reference page */
+/* Hallmark · hero-review: fix · 5 findings · 3 resolved 1 partial (375 map near the fold, now an HTML zone list) 1 owner (headline copy) · finish-review: subagent · 8 findings · 7 resolved 1 owner (section-head copy) · gap: none */
+/* Hallmark · waive 59 · the head on / and the live workbench under it are one composition split in two only so the head fits the fold · the 80px between them keeps the demo reading as the head's own picture, every other seam on the page is 120px or more */
+/* Hallmark · override 47a · macOS window buttons on every terminal header, at the owner's explicit request; decorative and aria-hidden */
+/* Hallmark · override 18 · subtle matrix rain behind the hero heading, always moving at the owner's explicit request; paused off-screen and in hidden tabs, still under reduced motion, aria-hidden */
+/* Hallmark · dismissed 23 · .frame-light is a 1px line a quarter of the demo frame wide, far under five percent of any viewport */
+/* Hallmark · dismissed 77 · /commands and /faq are single-purpose reference pages, the index and the questions are the whole page */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: #00ff41;
-  --color-primary-dark: #008f11;
-  --color-terminal-bg: #0a0a0a;
-  --color-terminal-border: #1a1a1a;
-  
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-fira-code);
+@layer base {
+  html { color-scheme: dark; background: var(--color-paper); }
+  html[data-theme="light"] { color-scheme: light; }
+  h1, h2, h3 { --display-weight: 500; }
+  code, kbd, samp, pre { font-family: var(--font-code); }
 }
 
-:root {
-  --background: #0f1115;
-  --foreground: #e0e0e0;
+@layer components {
+  .page {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  .wordmark b { font-weight: 600; color: var(--color-accent); }
+
+  /* Controls: one filled primary recipe, one quiet recipe. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 48px;
+    padding: 0 var(--space-lg);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-input);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font: 500 var(--text-md)/1 var(--font-body);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .btn:hover { background: var(--color-focus); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn[aria-busy="true"] { cursor: progress; }
+  .btn--quiet { background: transparent; border-color: var(--color-rule-2); color: var(--color-ink); }
+  .btn--quiet:hover { background: var(--color-paper-2); border-color: var(--color-muted); }
+  .btn--sm { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-chip);
+    color: var(--color-muted);
+    transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+  }
+  .icon-btn:hover { background: var(--color-paper-3); color: var(--color-ink); }
+  .icon-btn:active { transform: translateY(1px); }
+  .icon-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+  .icon-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .icon-btn--lg { width: 44px; height: 44px; }
+
+  /* A command, set as code. */
+  .cmd {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 var(--space-xs);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-chip);
+    background: var(--color-paper-2);
+    font-family: var(--font-code);
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    min-height: 22px;
+    padding: 0 var(--space-2xs);
+    border: 1px solid var(--color-rule-2);
+    border-radius: var(--radius-chip);
+    font-family: var(--font-code);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  /* The card rung: a border, never a shadow with it. */
+  .panel {
+    background: var(--color-paper-2);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    color: var(--color-ink);
+  }
+
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 var(--space-md);
+    border-radius: var(--radius-input);
+    font-family: var(--font-code);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    white-space: nowrap;
+    transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+  }
+  .tab:hover { color: var(--color-ink); background: var(--color-paper-2); }
+  .tab:active { transform: translateY(1px); }
+  .tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+  .tab[aria-selected="true"] { color: var(--color-ink); background: var(--color-paper-3); }
+  .tab:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Dotted grid paper, on the dark ground. */
+  .bg-dots {
+    background-image: radial-gradient(circle, var(--color-rule-2) 1.2px, transparent 1.6px);
+    background-size: 22px 22px;
+    background-position: 11px 11px;
+  }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .map-flow { stroke-dasharray: 6 4; animation: map-dash 0.9s linear 3; }
+  .map-next { stroke-dasharray: 4 4; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+@keyframes map-dash { to { stroke-dashoffset: -20; } }
+
+/* The demo frame: tilted back in 3D, flattening as it scrolls into view. */
+@supports (animation-timeline: view()) {
+  .tilt-in {
+    perspective: 1800px;
+  }
+  .tilt-in > * {
+    transform-origin: 50% 0%;
+    animation: tilt-flat linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 45%;
+  }
+}
+@keyframes tilt-flat {
+  from { transform: rotateX(22deg) scale(0.93); }
+  to { transform: none; }
 }
 
-/* Custom cyber/Matrix scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-terminal-bg);
-}
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #00ff41;
+/* Matrix rain behind the hero: faint, clear behind the headline, fading out at the bottom. */
+.matrix-rain {
+  opacity: 0.32;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 38% 62% at 50% 46%, transparent 35%, black 80%), linear-gradient(to bottom, black 55%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(ellipse 38% 62% at 50% 46%, transparent 35%, black 80%), linear-gradient(to bottom, black 55%, transparent);
+  mask-composite: intersect;
 }
 
-::selection {
-  background-color: #00ff41;
-  color: #000;
+/* A light that runs along the frame's top edge while the demo plays. */
+.frame-light {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  overflow: hidden;
+  z-index: var(--z-raised);
+  pointer-events: none;
+}
+.frame-light::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  animation: edge-sweep 8s linear infinite;
+}
+@keyframes edge-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(460%); }
+}
+[data-loop]:not(.is-running) .frame-light::after { animation-play-state: paused; opacity: 0; }
+
+.ghost-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--z-dropdown);
+  pointer-events: none;
+  transition: transform 0.85s var(--ease-in-out), opacity var(--dur-short) var(--ease-out);
+}
+.ghost-cursor__click {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-accent);
+  opacity: 0;
+  animation: cursor-click 0.5s var(--ease-out) 1;
+}
+@keyframes cursor-click {
+  from { transform: scale(0.3); opacity: 1; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+.ascii-line { animation: ascii-in 0.26s steps(6, end) both; }
+@keyframes ascii-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.ascii-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: var(--space-3xs);
+  vertical-align: -0.2em;
+  background: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-flow { animation: none; }
+  .tilt-in > * { animation: none; transform: none; }
+  .frame-light::after, .ghost-cursor__click, .ascii-line { animation: none; }
+  .ghost-cursor { transition: none; }
+  .btn, .tab, .icon-btn { transition: background-color var(--dur-short) linear; }
 }
